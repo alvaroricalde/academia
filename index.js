@@ -8,7 +8,7 @@ const login = require('./login');
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
-app.use(express.static(__dirname));
+app.use(express.static('public'));
 
 // Rutas de contactos y login
 app.use(contactos);
