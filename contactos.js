@@ -5,11 +5,11 @@ const mysql = require('mysql2');
 const router = express.Router();
 
 let conexion = mysql.createConnection({
-    host: "127.0.0.1",
-    port: 3306,
-    database: "academia",
-    user: "root",
-    password: ""
+    host: process.env.MYSQLHOST || "127.0.0.1",
+    port: process.env.MYSQLPORT || 3306,
+    database: process.env.MYSQLDATABASE || "academia",
+    user: process.env.MYSQLUSER || "root",
+    password: process.env.MYSQLPASSWORD || ""
 });
 
 conexion.connect(function(error) {
